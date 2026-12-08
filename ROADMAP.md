@@ -1,19 +1,23 @@
 # Nova Voice roadmap
 
 ## Stage 0 — Project foundation
-- [ ] Establish Windows desktop solution and build pipeline.
-- [ ] Add dependency/license inventory.
-- [ ] Add CI build and unit-test workflow.
+- [x] Create WPF/.NET solution and first application shell.
+- [x] Add initial NAudio dependency and dependency-policy record.
+- [x] Add Windows CI build/test workflow.
+- [ ] Confirm first Windows CI build and tests pass.
+- [ ] Complete dependency/transitive-license review.
 - [ ] Record Windows 10/11 support matrix.
 
 ## Stage 1 — First working audio path
-- [ ] Enumerate microphone and output devices.
-- [ ] Capture microphone audio and play it through selected output.
-- [ ] Add mute, input/output gain, and safe stop/recovery.
+- [x] Enumerate microphone and physical output devices through Windows MME.
+- [x] Implement microphone capture and selected-output playback.
+- [x] Add input gain, mute-by-stop, and explicit start/stop controls.
+- [x] Add bounded buffering and device refresh UI.
+- [ ] Verify real devices and repeated start/stop on Windows.
 - [ ] Measure end-to-end latency and detect glitches.
-- [ ] Verify device disconnect/reconnect.
+- [ ] Verify disconnect/reconnect recovery.
 
-**Milestone:** reliable microphone monitoring with measured latency.
+**Milestone:** reliable microphone monitoring with measured latency. Code exists; milestone is not yet accepted until Windows CI and hardware tests pass.
 
 ## Stage 2 — First voice effects
 - [ ] Add pitch shift.
@@ -43,7 +47,8 @@
 - [ ] Produce reproducible release builds and checksums.
 
 ## Current blockers
-- The repository contained only a short placeholder README; no application implementation was available to preserve.
-- Audio engine and desktop solution are not yet implemented.
-- Virtual microphone driver choice is unresolved.
-- Dependency license review is pending.
+- First CI result and physical audio hardware validation are pending.
+- The first monitor path uses Windows MME and fixed 44.1 kHz, 16-bit mono PCM; device/format coverage is limited.
+- Pitch/formant DSP, soundboard, noise reduction, presets, and virtual microphone are not implemented.
+- Virtual microphone driver choice and dependency license review remain unresolved.
+- The old extracted installer directory is being removed from the working branch; prior Git history is not rewritten by this change.

@@ -1,0 +1,65 @@
+<Window x:Class="NovaVoice.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nova Voice" Height="540" Width="760"
+        MinHeight="500" MinWidth="680"
+        Background="#10131D" Foreground="#F4F6FF">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,22">
+            <TextBlock Text="NOVA VOICE" FontSize="28" FontWeight="Bold" Foreground="#A9B8FF"/>
+            <TextBlock Text="Independent local audio tools" FontSize="14" Foreground="#AAB0C4"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="MICROPHONE INPUT" FontWeight="SemiBold"/>
+            <ComboBox x:Name="InputDevices" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock Text="MONITOR OUTPUT" FontWeight="SemiBold"/>
+            <ComboBox x:Name="OutputDevices" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,20,0,0">
+            <DockPanel>
+                <TextBlock Text="Input gain" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <TextBlock x:Name="GainValue" Text="100%" DockPanel.Dock="Right" Foreground="#A9B8FF"/>
+            </DockPanel>
+            <Slider x:Name="GainSlider" Minimum="0" Maximum="400" Value="100"
+                    TickFrequency="10" IsSnapToTickEnabled="False"
+                    ValueChanged="GainSlider_OnValueChanged"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,20,0,0">
+            <Button x:Name="StartButton" Content="Start monitoring" Click="StartButton_OnClick"
+                    Background="#5368D8" Foreground="White"/>
+            <Button x:Name="StopButton" Content="Stop" Click="StopButton_OnClick"
+                    IsEnabled="False" Background="#30364A" Foreground="White"/>
+            <Button Content="Refresh devices" Click="RefreshButton_OnClick"
+                    Background="#30364A" Foreground="White"/>
+        </StackPanel>
+
+        <Border Grid.Row="5" Margin="0,24,0,12" Padding="18" CornerRadius="10" Background="#191F2E">
+            <StackPanel>
+                <TextBlock Text="STAGE 1 — LIVE MICROPHONE MONITOR" FontWeight="Bold" Foreground="#A9B8FF"/>
+                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap"
+                           Text="This first milestone routes your selected microphone to your selected headphones or speakers. It includes device selection and input gain. It does not yet change your voice or create a virtual microphone."/>
+                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#F5C978"
+                           Text="Tip: use headphones to prevent speaker feedback. Start with low volume."/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="6" x:Name="StatusText" Text="Stopped — choose devices and start monitoring."
+                   Foreground="#AAB0C4" VerticalAlignment="Center"/>
+    </Grid>
+</Window>
