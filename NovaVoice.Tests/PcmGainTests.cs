@@ -1,4 +1,5 @@
 using NovaVoice.Audio;
+using Xunit;
 
 namespace NovaVoice.Tests;
 
