@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NovaVoice.App", "NovaVoice.App\NovaVoice.App.csproj", "{D35A1B9A-9E3C-4C3A-9F65-5D60F8A1B101}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NovaVoice.Tests", "NovaVoice.Tests\NovaVoice.Tests.csproj", "{B46C2C0B-AF4D-4D4B-A076-6E71F9B2C202}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {D35A1B9A-9E3C-4C3A-9F65-5D60F8A1B101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {D35A1B9A-9E3C-4C3A-9F65-5D60F8A1B101}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {D35A1B9A-9E3C-4C3A-9F65-5D60F8A1B101}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {D35A1B9A-9E3C-4C3A-9F65-5D60F8A1B101}.Release|Any CPU.Build.0 = Release|Any CPU
+        {B46C2C0B-AF4D-4D4B-A076-6E71F9B2C202}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {B46C2C0B-AF4D-4D4B-A076-6E71F9B2C202}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {B46C2C0B-AF4D-4D4B-A076-6E71F9B2C202}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {B46C2C0B-AF4D-4D4B-A076-6E71F9B2C202}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+EndGlobal
